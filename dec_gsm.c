@@ -32,6 +32,8 @@ typedef struct
 static GF_Err gsmdec_configure_pid(GF_Filter *filter, GF_FilterPid *pid, Bool is_remove)
 {
 	GF_GSMDecCtx *ctx = (GF_GSMDecCtx *)gf_filter_get_udta(filter);
+	const GF_PropertyValue *p;
+	u32 rate;
 
 	if (is_remove)
 	{
@@ -49,6 +51,10 @@ static GF_Err gsmdec_configure_pid(GF_Filter *filter, GF_FilterPid *pid, Bool is
 	ctx->ipid = pid;
 	gf_filter_pid_set_framing_mode(pid, GF_TRUE);
 
+	/* a container (AIFC) may play it at another rate */
+	p = gf_filter_pid_get_property(pid, GF_PROP_PID_SAMPLE_RATE);
+	rate = p && p->value.uint ? p->value.uint : GSM_SAMPLE_RATE;
+
 	if (!ctx->opid)
 		ctx->opid = gf_filter_pid_new(filter);
 
@@ -56,11 +62,11 @@ static GF_Err gsmdec_configure_pid(GF_Filter *filter, GF_FilterPid *pid, Bool is
 	gf_filter_pid_set_property(ctx->opid, GF_PROP_PID_STREAM_TYPE, &PROP_UINT(GF_STREAM_AUDIO));
 	gf_filter_pid_set_property(ctx->opid, GF_PROP_PID_CODECID, &PROP_UINT(GF_CODECID_RAW));
 	gf_filter_pid_set_property(ctx->opid, GF_PROP_PID_AUDIO_FORMAT, &PROP_UINT(GF_AUDIO_FMT_S16));
-	gf_filter_pid_set_property(ctx->opid, GF_PROP_PID_SAMPLE_RATE, &PROP_UINT(GSM_SAMPLE_RATE));
-	gf_filter_pid_set_property(ctx->opid, GF_PROP_PID_TIMESCALE, &PROP_UINT(GSM_SAMPLE_RATE));
+	gf_filter_pid_set_property(ctx->opid, GF_PROP_PID_SAMPLE_RATE, &PROP_UINT(rate));
+	gf_filter_pid_set_property(ctx->opid, GF_PROP_PID_TIMESCALE, &PROP_UINT(rate));
 	gf_filter_pid_set_property(ctx->opid, GF_PROP_PID_NUM_CHANNELS, &PROP_UINT(1));
 	gf_filter_pid_set_property(ctx->opid, GF_PROP_PID_CHANNEL_LAYOUT, &PROP_LONGUINT(GF_AUDIO_CH_FRONT_CENTER));
-	gf_filter_pid_set_property(ctx->opid, GF_PROP_PID_BITRATE, &PROP_UINT(GSM_SAMPLE_RATE * 16));
+	gf_filter_pid_set_property(ctx->opid, GF_PROP_PID_BITRATE, &PROP_UINT(rate * 16));
 
 	return GF_OK;
 }

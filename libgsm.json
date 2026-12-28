@@ -1,6 +1,6 @@
 {
     "name": "libgsm",
-    "version": "1.0.2",
+    "version": "1.0.13",
     "description": "GSM 06.10 Full Rate decoder",
     "filters": [
         "gsmdec"
@@ -16,24 +16,7 @@
     "extension": {
         "gsm": "audio"
     },
-    "using": [
-        "mm_solver_minimal_1.0.1",
-        "mm_solver_minimal_1.0.8",
-        "mm_solver_minimal_1.0.9",
-        "mm_solver_minimal_1.0.10",
-        "mm_solver_1.0.1",
-        "mm_solver_1.0.2",
-        "mm_solver_1.0.3",
-        "mm_solver_1.0.4",
-        "mm_solver_1.0.5",
-        "mm_solver_1.0.6",
-        "mm_solver_1.0.7",
-        "mm_solver_1.0.8",
-        "mm_solver_1.0.9",
-        "mm_solver_1.0.17",
-        "mm_solver_1.0.18",
-        "mm_solver_1.0.20"
-    ],
+    "using": ["mm_solver_minimal_1.0.1", "mm_solver_minimal_1.0.8", "mm_solver_minimal_1.0.9", "mm_solver_minimal_1.0.10", "mm_solver_1.0.1", "mm_solver_1.0.2", "mm_solver_1.0.3", "mm_solver_1.0.4", "mm_solver_1.0.5", "mm_solver_1.0.6", "mm_solver_1.0.7", "mm_solver_1.0.8", "mm_solver_1.0.9", "mm_solver_1.0.17", "mm_solver_1.0.18", "mm_solver_1.0.19", "mm_solver_1.0.20"],
     "patents": {
         "status": "expired",
         "note": "GSM 06.10",
